@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    </head>
+<body>
+
+    <div class="container">
+        <h2>Diabetes Prediction App</h2>
+
+        <form action="/predict" method="post" class="form-grid">
+            <div class="form-group">
+                <label for="pregnancies">Pregnancies</label>
+                <input type="number" step="any" id="pregnancies" name="pregnancies" required>
+            </div>
+
+            <div class="form-group">
+                <label for="glucose">Glucose</label>
+                <input type="number" step="any" id="glucose" name="glucose" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bloodpressure">Blood Pressure</label>
+                <input type="number" step="any" id="bloodpressure" name="bloodpressure" required>
+            </div>
+
+            <div class="form-group">
+                <label for="skinthickness">Skin Thickness</label>
+                <input type="number" step="any" id="skinthickness" name="skinthickness" required>
+            </div>
+
+            <div class="form-group">
+                <label for="insulin">Insulin</label>
+                <input type="number" step="any" id="insulin" name="insulin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bmi">BMI</label>
+                <input type="number" step="any" id="bmi" name="bmi" required>
+            </div>
+
+            <div class="form-group">
+                <label for="diabetespedigreefunction">Diabetes Pedigree Function</label>
+                <input type="number" step="any" id="diabetespedigreefunction" name="diabetespedigreefunction" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" step="any" id="age" name="age" required>
+            </div>
+
+            <div class="form-group">
+                <label for="newbmi">New BMI</label>
+                <input type="number" step="any" id="newbmi" name="newbmi" required>
+            </div>
+
+            <div class="form-group">
+                <label for="newinsulinscore">New Insulin Score</label>
+                <input type="number" step="any" id="newinsulinscore" name="newinsulinscore" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="newglucose">New Glucose</label>
+                <input type="number" step="any" id="newglucose" name="newglucose" required>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit">Predict Result</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h3>Prediction Result: {{ result }}</h3>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
